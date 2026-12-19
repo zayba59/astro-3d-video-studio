@@ -23,7 +23,6 @@ jobs:
           a=s.index('for i,name in enumerate(names):')
           b=s.index('s.render.image_settings',a)
           s=s[:a]+"label(chr(0x2651),-.4,1.2)\nlabel('Oğlak',-3,.65)\nlabel('Kendi ritmini keşfet',-3.8,.31)\n"+s[b:]
-          s=s.replace("s.render.engine='BLENDER_EEVEE'", "s.render.engine='BLENDER_EEVEE_NEXT' if bpy.app.version >= (4,2,0) else 'BLENDER_EEVEE'")
           p.write_text(s)
           PY
       - name: Render 3D frames
