@@ -1,0 +1,35 @@
+name: Local AI pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/cinecode-blender]
+    paths:
+      - .github/workflows/local-ai-pilot.yml
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ollama
+        run: curl -fsSL https://ollama.com/install.sh | sh
+      - name: Start and test model
+        env:
+          OLLAMA_MODEL: qwen2.5:3b
+        run: |
+          if ! curl -fsS http://127.0.0.1:11434/api/tags; then
+            ollama serve > /tmp/ollama.log 2>&1 &
+          fi
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:11434/api/tags; then break; fi
+            sleep 2
+          done
+          ollama pull "$OLLAMA_MODEL"
+          mkdir -p pilot-output
+          python3 scripts/local_ai.py "Oğlak burcu için yaklaşık 60 saniyelik Türkçe anlatım ve gerçek 3D animasyon sahneleri" > pilot-output/scene-plan.json
+          python3 -m json.tool pilot-output/scene-plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-ai-pilot
+          path: pilot-output/
+          if-no-files-found: error
