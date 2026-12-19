@@ -33,7 +33,17 @@ jobs:
           python -m pip install moderngl numpy pillow 'edge-tts>=7.2.3'
       - name: Türkçe ses ve müzik
         run: |
-          python studio/voice.py "$N"
+          if ! timeout 180 python studio/voice.py "$N"; then
+            echo "::warning::Emel bağlantısı kurulamadı. Piper kullanılacak."
+            python -m pip install piper-tts
+            base=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx
+            curl --retry 3 -fsSL "$base" -o tr.onnx
+            curl --retry 3 -fsSL "$base.json" -o tr.onnx.json
+            for ((i=0; i<N; i++)); do
+              python -c "import json;print(json.load(open('studio/story.json'))[$i][-1])" | python -m piper -m tr.onnx -f "$i.wav"
+              ffmpeg -loglevel error -y -i "$i.wav" -q:a 1 "$i.mp3"
+            done
+          fi
           python studio/mix.py "$N"
       - name: 3D render
         run: |
