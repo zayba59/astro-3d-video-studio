@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/capricorn.yml'
+      - 'render.py'
 permissions:
   contents: read
 jobs:
