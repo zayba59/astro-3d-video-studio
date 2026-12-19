@@ -1,0 +1,33 @@
+name: Capricorn V2 motion pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/cinecode-blender]
+    paths:
+      - .github/workflows/capricorn-v2.yml
+      - scripts/capricorn_v2.py
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 xvfb xauth fonts-dejavu-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install edge-tts==7.2.7
+      - run: python scripts/voice_v2.py
+      - run: mkdir -p frames && xvfb-run -a blender -b -t 2 --python-exit-code 1 --python scripts/capricorn_v2.py
+      - run: |
+          ffmpeg -y -framerate 24 -i frames/%04d.png -c:v libx264 -pix_fmt yuv420p motion.mp4
+          ffmpeg -y -stream_loop -1 -i motion.mp4 -i voice-preview/tr-TR-EmelNeural.mp3 -vf "scale=1080:1920,subtitles=voice-preview/tr-TR-EmelNeural.srt:force_style='FontSize=18,Alignment=2,MarginV=80'" -r 30 -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest capricorn-v2-preview.mp4
+          ffprobe -v error -show_format -show_streams capricorn-v2-preview.mp4 > qa.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capricorn-v2-preview
+          path: |
+            capricorn-v2-preview.mp4
+            qa.txt
