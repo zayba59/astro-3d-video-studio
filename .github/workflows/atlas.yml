@@ -1,0 +1,66 @@
+name: Atlas
+run-name: Atlas • ${{ inputs.topic || github.event.head_commit.message }}
+on:
+  push:
+    branches: [main]
+    paths: ['episodes/*.json']
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Konu
+        type: choice
+        options: ['Dağlar', 'Çaplar', 'Uzaklıklar', 'Yıl süreleri', 'En yeni veri']
+      width:
+        description: Genişlik
+        type: choice
+        options: ['720','1080']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri fonts-dejavu-extra
+          python -m pip install moderngl==5.12.0 numpy pillow
+      - name: Atlas 3D
+        env:
+          GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+          TOPIC: ${{ inputs.topic }}
+          WIDTH: ${{ inputs.width || '720' }}
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          case "$TOPIC" in
+            Dağlar) args=(0 "$WIDTH");;
+            Çaplar) args=(1 "$WIDTH");;
+            Uzaklıklar) args=(2 "$WIDTH");;
+            'Yıl süreleri') args=(3 "$WIDTH");;
+            *) files=(episodes/*.json); args=(4 "$WIDTH" "${files[-1]}"); cp "${files[-1]}" source.json;;
+          esac
+          python facts/film.py "${args[@]}"
+          ffmpeg -v error -xerror -i film.mp4 -f null -
+          if [[ -n "$GOOGLE_TTS_KEY" ]]; then echo "STATUS=Google" >> "$GITHUB_ENV"; else echo "STATUS=Preview" >> "$GITHUB_ENV"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Atlas-${{ github.run_number }}-${{ env.STATUS }}
+          path: |
+            film.mp4
+            film.srt
+            source.json
+          retention-days: 30
+      - name: Video arşivi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '## Atlas · Son videolar' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Preview sürümleri seslendirme bekliyor. Arşiv süresi 30 gün.' >> "$GITHUB_STEP_SUMMARY"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired==false and (.name | startswith("Atlas-"))) | "- " + .created_at[:10] + " [" + .name + " ↓](https://github.com/${{ github.repository }}/actions/runs/" + (.workflow_run.id|tostring) + "/artifacts/" + (.id|tostring) + ")"' >> "$GITHUB_STEP_SUMMARY"
