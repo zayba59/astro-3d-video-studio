@@ -1,0 +1,66 @@
+{
+  "title": "Bir yıl kaç gün?",
+  "unit": "Dünya günü",
+  "hook": "Neptün’de bir doğum günü için kaç Dünya günü beklerdin?",
+  "rows": [
+    [
+      "Merkür",
+      88,
+      "Yörünge süresi",
+      "Merkür bir turunu yaklaşık 88 Dünya gününde tamamlıyor.",
+      "b9a595"
+    ],
+    [
+      "Venüs",
+      225,
+      "Yörünge süresi",
+      "Venüs bir turunu yaklaşık 225 Dünya gününde tamamlıyor.",
+      "e6a352"
+    ],
+    [
+      "Dünya",
+      365,
+      "Yörünge süresi",
+      "Dünya bir turunu yaklaşık 365 Dünya gününde tamamlıyor.",
+      "3ea5f5"
+    ],
+    [
+      "Mars",
+      687,
+      "Yörünge süresi",
+      "Mars bir turunu yaklaşık 687 Dünya gününde tamamlıyor.",
+      "d75532"
+    ],
+    [
+      "Jüpiter",
+      4333,
+      "Yörünge süresi",
+      "Jüpiter bir turunu yaklaşık 4333 Dünya gününde tamamlıyor.",
+      "e2ac82"
+    ],
+    [
+      "Satürn",
+      10759,
+      "Yörünge süresi",
+      "Satürn bir turunu yaklaşık 10759 Dünya gününde tamamlıyor.",
+      "f3d59c"
+    ],
+    [
+      "Uranüs",
+      30687,
+      "Yörünge süresi",
+      "Uranüs bir turunu yaklaşık 30687 Dünya gününde tamamlıyor.",
+      "7ad7dd"
+    ],
+    [
+      "Neptün",
+      60190,
+      "Yörünge süresi",
+      "Neptün’de bir yıl yaklaşık altmış bin yüz doksan Dünya günü sürüyor.",
+      "506bfa"
+    ]
+  ],
+  "sources": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+  ]
+}
