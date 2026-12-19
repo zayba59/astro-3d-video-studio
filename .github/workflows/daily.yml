@@ -1,0 +1,26 @@
+name: Daily 3D Zodiac
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install renderer
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg xvfb fonts-dejavu-core
+      - name: Render
+        env:
+          TZ: Europe/Istanbul
+        run: xvfb-run -a blender -b -t 4 -P render.py --python-exit-code 1
+      - name: Encode video
+        run: ffmpeg -y -framerate 24 -i frames/%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart zodiac.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zodiac-video
+          path: zodiac.mp4
+          retention-days: 7
