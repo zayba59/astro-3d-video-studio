@@ -15,10 +15,13 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg fonts-dejavu-core
+          sudo apt-get install -y blender ffmpeg fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 xvfb xauth
           python3 -m pip install gTTS --break-system-packages
       - name: Render 3D artwork
-        run: blender -b -t 2 --python scripts/capricorn_demo.py
+        run: |
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a blender -b -t 2 --python-exit-code 1 --python scripts/capricorn_demo.py
+          test -s /tmp/capricorn.png
       - name: Voice and captions
         run: |
           python3 - <<'PY'
