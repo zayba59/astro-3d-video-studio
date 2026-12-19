@@ -34,7 +34,7 @@ rng=random.Random(42)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=.025)
 star=bpy.context.object
 star_mat=mat('Stars',(1,1,1))
-p=star_mat.node_tree.nodes.get('Principled BSDF');p.inputs['Emission'].default_value=(.7,.8,1,1);p.inputs['Emission Strength'].default_value=3
+p=star_mat.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Color' if 'Emission Color' in p.inputs else 'Emission'].default_value=(.7,.8,1,1);p.inputs['Emission Strength'].default_value=3
 star.data.materials.append(star_mat)
 for i in range(150):
  o=star.copy();o.data=star.data;s.collection.objects.link(o);o.location=(rng.uniform(-4,4),rng.uniform(-7,7),-3)
