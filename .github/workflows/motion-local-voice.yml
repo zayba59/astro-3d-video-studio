@@ -1,0 +1,37 @@
+name: Motion and offline voice pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [integration/cinecode-blender]
+    paths:
+      - .github/workflows/motion-local-voice.yml
+jobs:
+  motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y blender ffmpeg libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libglx-mesa0 xvfb xauth
+      - run: mkdir -p frames && xvfb-run -a blender -b -t 2 --python-exit-code 1 --python scripts/capricorn_v2.py
+      - run: ffmpeg -y -framerate 24 -i frames/%04d.png -c:v libx264 -pix_fmt yuv420p motion.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-preview
+          path: motion.mp4
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install piper-tts
+      - run: |
+          python -m piper.download_voices tr_TR-dfki-medium
+          echo "Oğlak, bugün hedeflerine farklı bir açıdan bakabilirsin. Küçük adımlar yeni fikirler için alan açabilir." | python -m piper -m tr_TR-dfki-medium.onnx -f voice.wav
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-voice-preview
+          path: voice.wav
