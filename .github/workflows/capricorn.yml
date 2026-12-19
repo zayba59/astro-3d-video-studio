@@ -1,0 +1,40 @@
+name: Capricorn 3D Test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/capricorn.yml'
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y blender ffmpeg xvfb fonts-dejavu-core espeak-ng
+      - name: Prepare Capricorn scene
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('render.py')
+          s=p.read_text().replace("label('GÜNLÜK BURÇLAR',4.5,.43)", "label('OĞLAK BURCU',4.5,.43)")
+          a=s.index('for i,name in enumerate(names):')
+          b=s.index('s.render.image_settings',a)
+          s=s[:a]+"label(chr(0x2651),-.4,1.2)\nlabel('Oğlak',-3,.65)\nlabel('Kendi ritmini keşfet',-3.8,.31)\n"+s[b:]
+          s=s.replace("s.render.engine='BLENDER_EEVEE'", "s.render.engine='BLENDER_EEVEE_NEXT' if bpy.app.version >= (4,2,0) else 'BLENDER_EEVEE'")
+          p.write_text(s)
+          PY
+      - name: Render 3D frames
+        run: xvfb-run -a blender -b -t 4 --python-exit-code 1 -P render.py
+      - name: Turkish narration
+        run: |
+          espeak-ng -v tr -s 130 -w voice.wav "Gökyüzünün kararlı burcu Oğlak. Bugün kendine yeni hedefler belirlemek için güzel bir fırsat. Hayallerine doğru küçük ama anlamlı adımlar at. Sevdiklerine zaman ayır. Yeni fikirlere açık ol. Her şeyi aynı anda başarmak zorunda değilsin. Kendi ritmini keşfet ve yolculuğunun tadını çıkar. Bu yorum eğlence amaçlıdır."
+      - name: Encode narrated video
+        run: ffmpeg -y -framerate 24 -i frames/%04d.png -i voice.wav -af apad -t 60 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart oglak-3d.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oglak-3d-test
+          path: oglak-3d.mp4
+          retention-days: 7
