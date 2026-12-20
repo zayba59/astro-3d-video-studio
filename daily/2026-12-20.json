@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-20",
+  "signs": [
+    {
+      "name": "Koç",
+      "theme": "İlk davet",
+      "brief": "Buluşmak istiyorsan bugün saati de sen öner.",
+      "lines": [
+        "Koç, haftalardır beklediğin o buluşmayı neden hâlâ kimse ayarlamadı dersin?",
+        "Sohbet grubuna bir bak, herkes son mesaja çoktan kalp bırakmış.",
+        "Günlerdir konuşulan o planın bir tek saati eksik.",
+        "Bu pazar ilk adımı atmak tam sana göre.",
+        "Öğleden sonra saat üçte parkta kısa bir tur atmaya ne dersiniz?",
+        "Böyle küçük bir öneri yeter, gerisini de arkadaşlarına bırak.",
+        "Herkesin takvimini tek başına düzenlemek zorunda da değilsin.",
+        "Belki bugün yalnızca bir arkadaşın sana eşlik edebilir.",
+        "Kalabalıkta fırsat bulamadığın o sohbet için bundan iyisi var mı?",
+        "Bazen iki kişilik bir yürüyüş, koca bir plana bedel."
+      ]
+    },
+    {
+      "name": "Boğa",
+      "theme": "Tanıdık bir koku",
+      "brief": "Özlediğin bir tarifi bugün sahibinden dinle.",
+      "lines": [
+        "Boğa, mutfaktan gelen hangi koku seni bir anda çocukluğuna götürüyor?",
+        "Belki fırından yeni çıkmış, kenarları hafif kızarmış bir kurabiye.",
+        "Bu pazar o eski tadı yeniden bulmak isteyebilirsin.",
+        "Tarifi internette aramadan önce onu sana yapan kişiyi düşün.",
+        "Birbirinizi aramaya söz verip de bir türlü fırsat bulamadınız mı?",
+        "Hamura ne kattığını sormak o uzun sohbete güzel bir başlangıç olabilir.",
+        "Bir tutam dediğinde tam olarak neyi kastettiğini de sor.",
+        "Belki ölçüleri anlatırken ikiniz de aynı anıya güleceksiniz.",
+        "Duyduğun küçük püf noktasını bir deftere kendi el yazınla kaydet.",
+        "Tarifin altına bugünün tarihini ve anlatanın adını ekle."
+      ]
+    },
+    {
+      "name": "İkizler",
+      "theme": "Sesli bir selam",
+      "brief": "Bugün yazmak yerine kısa bir sesli mesaj gönder.",
+      "lines": [
+        "İkizler, aynı cümleyi üç kez yazıp silmenin asıl sebebi ne?",
+        "Belki de şakanın en güzel kısmı ekranda bir türlü anlaşılmıyor.",
+        "Sen gülerek söylüyorsun, arkadaşın ise gayet ciddi bir sesle okuyabilir.",
+        "Bugün biraz kendi sesine ve hikâye anlatma yeteneğine güven.",
+        "Arkadaşına anlatmayı beklettiğin o komik olayı düşün mesela.",
+        "Yirmi saniyelik bir ses kaydına ne kadarını sığdırabilirsin?",
+        "Tam da en güzel yerinde kahkahan araya girerse kaydı baştan alma.",
+        "Bırak, sevdiğin kişi de o anı seninle birlikte yaşasın.",
+        "Sonuna küçük bir soru ekle ve sözü ona bırak.",
+        "Bakalım aynı hikâyenin onun aklında kalan kısmı hangisi?"
+      ]
+    },
+    {
+      "name": "Yengeç",
+      "theme": "Biraz alan",
+      "brief": "Eve misafir gelmeden kendine biraz vakit ayır.",
+      "lines": [
+        "Yengeç, bu pazar hazırladığın sofrada senin yerin neresi?",
+        "Herkesin sevdiği şeyleri ezbere sayacak kadar iyi biliyorsun.",
+        "Peki en son ne zaman sırf kendin için sevdiğin yemeği hazırladın?",
+        "Bugün evine misafir gelecekse hazırlıklara başlamadan önce kendine biraz vakit ayır.",
+        "Pencerenin önüne rahatça oturup çayından henüz sıcakken birkaç yudum al.",
+        "Kapı çaldığı anda her şeyin masada hazır olması gerçekten şart mı?",
+        "Biri bardakları dizsin, bir başkası da müziği seçsin.",
+        "Sen de özlediğin o kişinin yanındaki sandalyeye geç.",
+        "Mutfaktan yarım yamalak duyduğun hikâyeleri bu kez başından dinle.",
+        "Belki de akşamın en güzel yanı sofrada oyalanmak olacak."
+      ]
+    },
+    {
+      "name": "Aslan",
+      "theme": "Görünmeyen emek",
+      "brief": "Bugün perde arkasında kalan birine teşekkür et.",
+      "lines": [
+        "Aslan, son grup fotoğrafında kimin eksik olduğunu fark ettin mi?",
+        "Belki de her defasında en güzel açıyı bulup fotoğrafı çeken arkadaşın.",
+        "Bugün dikkatini sık sık kadrajın dışında kalan o kişiye çevir.",
+        "En sevdiğin anlardan birini onun sayesinde hatırlıyor olabilirsin.",
+        "Galerinde o fotoğrafı bulup sana ne hissettirdiğini birkaç kelimeyle anlat.",
+        "Teşekkür ederken özellikle hangi ayrıntıyı sevdiğini söylemeyi dene.",
+        "Belki de tam güldüğün anı yakalaması hoşuna gitmişti.",
+        "Bu pazar buluşursanız telefonu eline alma sırası sende.",
+        "Telefonu sabitle, zamanlayıcıyı kur, sonra koşup arkadaşının yanında yerini al.",
+        "Bu kez fotoğrafın içinde ikinizin de kahkahası olsun."
+      ]
+    },
+    {
+      "name": "Başak",
+      "theme": "Son bir rötuş",
+      "brief": "Yarım kalan taslağı güvendiğin birine göster.",
+      "lines": [
+        "Başak, o taslağı bu son diyerek kaç kez daha kaydettin?",
+        "Güzel bir fikri günlerdir küçük bir rötuş daha yapayım diye bekletiyor olabilirsin.",
+        "Bu pazar kendine küçük bir deneme süresi tanı.",
+        "On dakika boyunca yalnızca en çok takıldığın yerle ilgilen.",
+        "Süre bitince taslağını fikrine güvendiğin bir arkadaşına göster.",
+        "Nasıl olmuş diye sormak yerine biraz daha ayrıntılı bir soru seç.",
+        "İlk bakışta en çok hangi bölüm dikkatini çekti?",
+        "Cevabı dinlerken hemen araya girip yaptığın her seçimi açıklamaya çalışma.",
+        "Belki senin değiştirmek istediğin ayrıntı onun en sevdiği yer.",
+        "Bugün o dosyayı bir kez de başkasının gözünden gör."
+      ]
+    },
+    {
+      "name": "Terazi",
+      "theme": "İki seçenek",
+      "brief": "Bu kez ilk tercihini yüksek sesle söyle.",
+      "lines": [
+        "Terazi, bugün biri sana nereye gidelim derse ne diyeceksin?",
+        "Daha soruyu duymadan iki güzel seçenek aklına gelmiş olabilir.",
+        "Biri kalabalık bir meydan, diğeri ara sokakta küçük bir kitapçı.",
+        "Gruptaki herkesin fikrini tek tek beklerken kendi heyecanını gözden kaçırma.",
+        "Gözlerini kapatıp ikisinde de geçireceğin ilk dakikayı hayal et.",
+        "Hangi sahnede yüzüne kendiliğinden küçük bir gülümseme yerleşti?",
+        "Bugün söze tam da o yeri önererek başlamayı dene.",
+        "Neden orayı istediğini anlatırken sesindeki hevesi de saklama.",
+        "Arkadaşının aklında başka bir öneri varsa sonra onu da dinlersin.",
+        "Birlikte karar verirken senin de ne istediğin duyulsun."
+      ]
+    },
+    {
+      "name": "Akrep",
+      "theme": "Tek kelimelik cevap",
+      "brief": "Kısa bir cevabın anlamını tahmin etmeden sor.",
+      "lines": [
+        "Akrep, tek kelimelik bir “tamam” mesajı seni de uzun uzun düşündürüyor mu?",
+        "Sonundaki noktaya bakıp bütün konuşmayı yeniden okuyor olabilirsin.",
+        "Oysa ekrandan karşındaki kişinin ses tonunu duymak zor.",
+        "Belki de o sırada son anda bir otobüse yetişmeye çalışıyordu.",
+        "Bu pazar aklına takılan kısmı önce kendin için netleştir.",
+        "Seni asıl düşündüren kelime mi, aranızdaki eski bir konu mu?",
+        "Konuşmak istersen önce uygun bir zamanı olup olmadığını sor.",
+        "Son mesajını okuyunca biraz duraksadım, aramızda bir sorun var mı?",
+        "Ardından sessizliği hemen başka bir mesajla doldurmamayı dene.",
+        "Cevabı kendi sözcükleriyle anlatabilmesi için ona zaman tanı."
+      ]
+    },
+    {
+      "name": "Yay",
+      "theme": "Mahallende keşif",
+      "brief": "Bildiğin sokakta bugün üç yeni ayrıntı bul.",
+      "lines": [
+        "Yay, yaşadığın mahalleyi ilk kez gelen bir gezgine nasıl anlatırdın?",
+        "Bu pazar merakını en iyi bildiğin sokağa taşı.",
+        "Kendine küçük bir oyun kurup üç yeni ayrıntı ara.",
+        "İlki, başını kaldırdığında görebileceğin eski bir balkon olabilir.",
+        "İkincisi, her sabah önünden geçtiğin dükkânın camındaki o eğri el yazısı.",
+        "Üçüncüyü bulurken gözlerini biraz dinlendirip çevredeki seslere kulak ver.",
+        "Belki bir pencerenin ardından tanıdık bir melodi geliyordur.",
+        "Dönüşte bu üç keşiften en sevdiğini bir arkadaşına anlat.",
+        "Ona da aynı sokaktan en son geçerken neyi fark ettiğini sor.",
+        "Bakalım ikiniz aynı yoldan kaç farklı hikâye çıkarmışsınız?"
+      ]
+    },
+    {
+      "name": "Oğlak",
+      "theme": "Boş bir saat",
+      "brief": "Bugünkü listenden bir işi çıkarıp yerini boş bırak.",
+      "lines": [
+        "Oğlak, bu pazar takviminde gerçekten sana ait kaç saat var?",
+        "Haftadan kalan ufak işler yan yana dizilince gün doluveriyor.",
+        "Önce listende pazartesiye kadar rahatça bekleyebilecek bir iş bul.",
+        "Onu başka bir güne taşı ve boşluğa dikkat et.",
+        "Daha bir dakika geçmeden yerine yeni bir görev yazmak mı istedin?",
+        "İşte bugün o küçük dürtüyü fark etmen yeterli.",
+        "Rafta ayracı hâlâ aynı sayfada duran kitabı hatırlıyor musun?",
+        "İstersen açıp yalnızca merak ettiğin o bölümü oku.",
+        "Kaç sayfa bitireceğine karar vermeyi bu kez sonraya bırak.",
+        "Bugün biraz da saatin kaç olduğunu unutmaya yer aç."
+      ]
+    },
+    {
+      "name": "Kova",
+      "theme": "Şarkı takası",
+      "brief": "Arkadaşınla birbirinize birer şarkı seçip nedenini anlatın.",
+      "lines": [
+        "Kova, en yakın arkadaşın bugün seni tek bir şarkıyla nasıl anlatırdı?",
+        "Bunu öğrenmek için bu pazar küçük bir müzik oyunu başlatabilirsin.",
+        "Önce sen onu düşündüğünde aklına gelen parçayı seç.",
+        "En çok dinlediği şarkıyı bulman gerekmiyor, biraz şaşırt onu.",
+        "Belki girişindeki davullar sana birlikte koştuğunuz o günü hatırlatıyor.",
+        "Parçayı yolla ama seçme nedenini hemen ele verme.",
+        "Önce arkadaşından senin için bir şarkı seçmesini iste.",
+        "Sonra parçaları dinleyin ve ikiniz de hangi anıyı düşündüğünüzü sırayla anlatın.",
+        "Aynı günü iki ayrı melodiyle hatırlıyor olabilir misiniz?",
+        "İki parçayı da saklayıp listenize bugünün tarihini verin."
+      ]
+    },
+    {
+      "name": "Balık",
+      "theme": "Günün kartpostalı",
+      "brief": "Bugünden saklamak istediğin bir anı üç satırla anlat.",
+      "lines": [
+        "Balık, bugün yaşadıklarından tek bir kare saklama şansın olsa hangisini seçerdin?",
+        "Belki yağmurdan sonra kaldırıma yansıyan o renkli ışıkları.",
+        "Belki de en yakın arkadaşının sana bakıp gülerken kısılan gözlerini.",
+        "Bu pazarın koşuşturması içinde aklında kalan küçücük bir anı seç.",
+        "Telefonunda boş bir not açıp üzerine bugünün tarihini yaz.",
+        "İlk satıra o an gördüğün en canlı rengi ekle.",
+        "İkinci satırda etraftan gelen bir sesi tarif etmeyi dene.",
+        "Son satırı da içinden geçip söylemediğin cümleye ayır.",
+        "Şimdi bu üç satırı yavaşça kendine bir kez oku.",
+        "İşte bugünden gelecekteki sana gönderebileceğin küçücük bir kartpostal."
+      ]
+    }
+  ]
+}
